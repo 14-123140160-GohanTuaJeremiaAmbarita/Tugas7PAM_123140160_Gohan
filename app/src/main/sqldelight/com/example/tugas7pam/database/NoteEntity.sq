@@ -1,0 +1,30 @@
+CREATE TABLE noteEntity (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    content TEXT NOT NULL,
+    category TEXT NOT NULL,
+    amount REAL NOT NULL DEFAULT 0.0,
+    timestamp INTEGER NOT NULL
+);
+
+selectAll:
+SELECT * FROM noteEntity ORDER BY timestamp DESC;
+
+selectById:
+SELECT * FROM noteEntity WHERE id = ?;
+
+searchNotes:
+SELECT * FROM noteEntity WHERE title LIKE ('%' || ? || '%') OR content LIKE ('%' || ? || '%') ORDER BY timestamp DESC;
+
+insertNote:
+INSERT INTO noteEntity (title, content, category, amount, timestamp)
+VALUES (?, ?, ?, ?, ?);
+
+updateNote:
+UPDATE noteEntity SET title = ?, content = ?, category = ?, amount = ?, timestamp = ? WHERE id = ?;
+
+deleteNote:
+DELETE FROM noteEntity WHERE id = ?;
+
+deleteAll:
+DELETE FROM noteEntity;

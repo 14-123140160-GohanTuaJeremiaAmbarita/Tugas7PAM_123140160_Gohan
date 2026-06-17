@@ -1,0 +1,4 @@
+<resources>
+
+    <style name="Theme.Tugas7pam" parent="Theme.MaterialComponents.Light" />
+</resources>
